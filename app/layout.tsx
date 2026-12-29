@@ -27,10 +27,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="flex min-h-screen flex-col">
         <Header />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-14">{children}</main>
+        <main className="page-grid flex-1 py-14">{children}</main>
         <footer className="border-t border-slate-300">
           <p className="mx-auto max-w-7xl px-6 py-6 text-slate-600">
-            {site.name}, {site.tagline}
+            {site.name}. {site.tagline}.
           </p>
         </footer>
       </body>

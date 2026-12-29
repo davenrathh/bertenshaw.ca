@@ -6,6 +6,9 @@
   --color-mint: #5fd6c4;
   --color-sun: #ffd24d;
   --color-coral: #ff9b7a;
+  --color-screen: #03120b;
+  --color-phosphor: #4dff9a;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
 }
 
 :root {
@@ -20,6 +23,63 @@ body {
 }
 
 :focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* Keeps page content to a readable width. Add col-span-full to a section to reach the edges. */
+@layer components {
+  .page-grid {
+    display: grid;
+    align-content: start;
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 77rem) minmax(1.5rem, 1fr);
+  }
+
+  .page-grid > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    rgb(77 255 154 / 0.045) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+/* The before-and-after screen. --split is how much of the old screen shows. */
+.compare-new {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.compare-handle {
+  left: var(--split);
+  translate: -50%;
+}
+
+.compare-range {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+/* A hairline thumb keeps the handle exactly under the pointer. */
+.compare-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.compare-range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+
+.compare:has(:focus-visible) {
   outline: 3px solid var(--color-brand);
   outline-offset: 3px;
 }

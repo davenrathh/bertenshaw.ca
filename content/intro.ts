@@ -3,7 +3,7 @@
 export const bootLines = [
   "BERTENSHAW CONSULTING",
   "CHECKING MEMORY ............................. OK",
-  "LOADING 1 SENIOR IT ARCHITECT ............... OK",
+  "LOADING 25 YEARS OF IT EXPERIENCE ........... OK",
   "PRICES LOCAL BUSINESSES CAN AFFORD .......... OK",
   "READY.",
 ];
