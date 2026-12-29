@@ -30,9 +30,9 @@ npm ci
 
 ## Deploying
 
-The site runs on the Cloudflare Worker `bertenshaw-ca`, at <https://bertenshaw.ca>. It is
-also at <https://bertenshaw-ca.davenrathh.workers.dev>. The domain is set by `domains` in
-`cloudflare.config.ts`, and each deploy applies it.
+The site runs on the Cloudflare Worker `bertenshaw-ca`, at <https://bertenshaw.ca>. The
+domain is set by `domains` in `cloudflare.config.ts`, and each deploy applies it. The live
+site is not served on `workers.dev`; only branch previews are.
 
 ### Automatic (the usual way)
 
