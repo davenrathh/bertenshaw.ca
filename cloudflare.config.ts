@@ -2,7 +2,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "bertenshaw",
+    name: "bertenshaw-ca",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-28",
     assets: {
