@@ -12,6 +12,10 @@ menu link appear once at least one job is finished.
 The before-and-after order screen on the home page is in `components/before-after.tsx`. The
 order in it is made up.
 
+The About page effects are in `components/portrait.tsx` (the photo) and
+`components/contact-terminal.tsx` (the screen that drafts an email). The choices on that
+screen are in `content/site.ts`.
+
 The old-computer opening is in `components/retro-intro.tsx` (timing and scrolling) and
 `components/retro-screen.ts` (drawing). Its words are in `content/intro.ts`. It plays once
 per visit, and is off for people who turn animations off.

@@ -84,6 +84,49 @@ body {
   outline-offset: 3px;
 }
 
+/* The old-screen version of the photo on the About page. Off unless animation is allowed. */
+.portrait-screen {
+  display: none;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.4em;
+  vertical-align: -0.12em;
+  background: currentColor;
+}
+
+@media (scripting: none) {
+  .contact-terminal {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .portrait-screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-screen);
+    cursor: crosshair;
+    touch-action: pan-y;
+    /* If the script never starts, uncover the photo anyway. */
+    animation: intro-give-up 0s 4s forwards;
+  }
+
+  .terminal-cursor {
+    animation: terminal-blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* The opening effect on the home page: an old computer screen that turns into the site.
    It is off unless the visitor allows animation and has JavaScript, and it switches off for
    the rest of the visit once it has played (data-intro="off" on <html>). */

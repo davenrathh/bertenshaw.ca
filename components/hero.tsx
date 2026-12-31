@@ -18,7 +18,7 @@ export function Hero() {
         <Link
           className="mt-8 inline-block rounded-md bg-brand px-6 py-3.5 text-lg font-semibold text-white hover:bg-brand-dark"
           data-retro="button"
-          href="/contact"
+          href="/about#contact"
         >
           Get in touch
         </Link>

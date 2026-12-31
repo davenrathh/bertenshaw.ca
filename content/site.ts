@@ -5,6 +5,8 @@
 
 export type Copy = { text: string; placeholder?: boolean };
 export type Entry = { title: string; summary: Copy };
+/** A choice on the contact screen, and the email it drafts for the visitor to finish. */
+export type Problem = { label: string; subject: string; message: string };
 export type Service = { problem: string; name: string; summary: string };
 
 const isFinished = (copy: Copy) => !copy.placeholder;
@@ -102,9 +104,15 @@ export const pastWork = allPastWork.filter((entry) => isFinished(entry.summary))
 export const nav = [
   { href: "/services", label: "Services" },
   ...(pastWork.length > 0 ? [{ href: "/work", label: "Past work" }] : []),
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About and contact" },
 ];
+
+export const person = {
+  name: "David Bertenshaw",
+  // The photo is in the public folder. Use a square one, at least 500 pixels wide.
+  photo: "/david-bertenshaw.jpg",
+  linkedin: "https://www.linkedin.com/in/david-bertenshaw-0aa4087/",
+};
 
 const allAbout: Copy[] = [
   {
@@ -126,8 +134,32 @@ const allContact: Copy[] = [
   { text: "How soon you usually reply, and the area you serve.", placeholder: true },
 ];
 
-export const contact: { intro: Copy[]; email: string } = {
+const details = "What we use now:\n\nWhat we would like instead:\n\nMy name and business:\n";
+
+export const contact: { intro: Copy[]; email: string; problems: Problem[] } = {
   intro: allContact.filter(isFinished),
   // The public address on the email button.
   email: "David@Bertenshaw.ca",
+  problems: [
+    {
+      label: "Our software is out of date",
+      subject: "Upgrading our old software",
+      message: `Hi David,\n\nOur software is out of date and we would like help upgrading it.\n\n${details}`,
+    },
+    {
+      label: "We do too much by hand",
+      subject: "Automating our repetitive work",
+      message: `Hi David,\n\nWe do a lot of repetitive work by hand and would like to automate it.\n\n${details}`,
+    },
+    {
+      label: "We need a mobile app",
+      subject: "Building a mobile app",
+      message: `Hi David,\n\nWe would like a mobile app for our business.\n\n${details}`,
+    },
+    {
+      label: "Something else",
+      subject: "A question about our IT",
+      message: "Hi David,\n\nHere is what we need help with:\n\n\nMy name and business:\n",
+    },
+  ],
 };

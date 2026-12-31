@@ -7,11 +7,9 @@
 //   data-retro="box"    an outlined box
 //   data-retro="button" a solid block with dark text
 
-const SCREEN = "#03120b";
-const GREEN = "#4dff9a";
+import { type Cell, dissolve, GREEN, makeCells, MONO, SCREEN } from "./pixels";
+
 const DIM = "#1f9a58";
-const PIXELS = ["#5fd6c4", "#ffd24d", "#ff9b7a", "#0b4f4a"];
-const MONO = 'ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace';
 
 type Line = { text: string; left: number; top: number; width: number; height: number };
 
@@ -130,8 +128,6 @@ function drawGlass(ctx: CanvasRenderingContext2D, width: number, height: number)
   ctx.fillRect(0, 0, width, height);
 }
 
-type Cell = { x: number; y: number; start: number; color: string };
-
 export class RetroScreen {
   private ctx: CanvasRenderingContext2D;
   private width = 0;
@@ -162,18 +158,7 @@ export class RetroScreen {
     this.snapshot = this.layer((ctx) => drawSnapshot(ctx, this.width, this.height));
 
     this.cellSize = this.width < 700 ? 22 : 30;
-    this.cells = [];
-    for (let y = 0; y < this.height; y += this.cellSize) {
-      for (let x = 0; x < this.width; x += this.cellSize) {
-        const wave = (1 - y / this.height) * 0.75 + (x / this.width) * 0.25;
-        this.cells.push({
-          x,
-          y,
-          start: wave * 0.6 + Math.random() * 0.18,
-          color: PIXELS[Math.floor(Math.random() * PIXELS.length)],
-        });
-      }
-    }
+    this.cells = makeCells(this.width, this.height, this.cellSize);
   }
 
   private layer(draw: (ctx: CanvasRenderingContext2D) => void) {
@@ -232,16 +217,6 @@ export class RetroScreen {
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.drawImage(this.snapshot, 0, 0);
     ctx.setTransform(this.scale, 0, 0, this.scale, 0, 0);
-    for (const cell of this.cells) {
-      const local = (progress - cell.start) / 0.22;
-      if (local <= 0) continue;
-      ctx.clearRect(cell.x, cell.y, cellSize, cellSize);
-      if (local >= 1) continue;
-      // Each square lights up in color, then shrinks away to show the page underneath.
-      const size = cellSize * Math.min(1, (1 - local) * 1.8);
-      const inset = (cellSize - size) / 2;
-      ctx.fillStyle = cell.color;
-      ctx.fillRect(cell.x + inset, cell.y + inset, size, size);
-    }
+    dissolve(ctx, this.cells, cellSize, progress);
   }
 }

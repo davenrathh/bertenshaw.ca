@@ -29,7 +29,7 @@ export default function Home() {
         <p className="mt-5 text-xl leading-8 text-slate-700">{closing.intro}</p>
         <Link
           className="mt-8 inline-block rounded-md bg-brand px-6 py-3.5 text-lg font-semibold text-white hover:bg-brand-dark"
-          href="/contact"
+          href="/about#contact"
         >
           Get in touch
         </Link>
